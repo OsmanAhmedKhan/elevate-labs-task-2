@@ -25,8 +25,11 @@ pipeline {
         stage('Test') {
             steps {
                 sh """
-                    node --test
-                    docker run --rm ${IMAGE_TAG_BUILD} node --test test/server.test.js 2>/dev/null || true
+                    docker run --rm \
+                        -v "${WORKSPACE}:/workspace" \
+                        -w /workspace \
+                        node:22-alpine \
+                        node --test
                 """
             }
         }
